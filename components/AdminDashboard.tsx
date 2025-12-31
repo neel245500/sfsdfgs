@@ -1,3 +1,21 @@
+type Job = {
+  status: "PENDING" | "IN_PROGRESS" | "COMPLETED";
+};
+
+const analyzeJobProgress = (jobs: Job[]) => {
+  const total = jobs.length;
+
+  const completed = jobs.filter(j => j.status === "COMPLETED").length;
+  const inProgress = jobs.filter(j => j.status === "IN_PROGRESS").length;
+  const pending = jobs.filter(j => j.status === "PENDING").length;
+
+  return {
+    total,
+    completed,
+    inProgress,
+    pending,
+  };
+};
 import React, { useState, useEffect } from 'react';
 import { Plus, Users, Activity, FileText, Upload, RefreshCw, Bot } from 'lucide-react';
 import { supabase } from '../services/supabase';
